@@ -238,6 +238,46 @@
       }
     ]
   },
+  "practicas": {
+    "titulo": "Prácticas de frontend",
+    "intro": "Ejercicios del curso Desarrollo Web Frontend de Silicon Misiones. Los podés probar acá mismo.",
+    "items": [
+      {
+        "titulo": "Generador de contraseñas",
+        "icono": "candado",
+        "descripcion": "Elegís el largo y qué caracteres usar, y muestra qué tan fuerte es la contraseña. Guarda las últimas cinco y se copia con un toque. La lógica está separada de los componentes.",
+        "stack": [
+          "React",
+          "Vite"
+        ],
+        "demo": "practicas/generador-de-contrasenas/",
+        "codigo": "https://github.com/AgusBurbart/entregar-tarea-silicon-misiones/tree/main/password-generator-react"
+      },
+      {
+        "titulo": "Juego de memoria",
+        "icono": "cartas",
+        "descripcion": "Dieciséis fichas mezcladas al azar para encontrar los ocho pares, con cronómetro, contador de movimientos y pantalla final para volver a jugar.",
+        "stack": [
+          "Next.js",
+          "React"
+        ],
+        "demo": "practicas/juego-de-memoria/",
+        "codigo": "https://github.com/AgusBurbart/entregar-tarea-silicon-misiones/tree/main/memory-game-next"
+      },
+      {
+        "titulo": "Contador de caracteres",
+        "icono": "contador",
+        "descripcion": "Cuenta caracteres, palabras y caracteres sin espacios mientras escribís, con una barra que avisa cuando pasás el límite de 280.",
+        "stack": [
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
+        "demo": "practicas/contador-de-caracteres/",
+        "codigo": "https://github.com/AgusBurbart/entregar-tarea-silicon-misiones/tree/main/contador-de-caracter"
+      }
+    ]
+  },
   "proximos": [
     {
       "titulo": "Control de gastos en pesos y dólares",

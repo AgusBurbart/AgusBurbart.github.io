@@ -49,10 +49,13 @@ def lista(items, clase, etiqueta=None):
     return f"<ul{clase_attr}{aria}>" + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
 
 
-def enlaces(links):
+def enlaces(links, contexto=None):
+    """Botones de enlace. El contexto (oculto a la vista) aclara a los lectores
+    de pantalla de qué proyecto es cada "Ver el código"."""
     if not links:
         return ""
-    botones = "".join(f'<a class="boton" href="{e(l["url"])}">{e(l["texto"])}</a>' for l in links)
+    extra = f'<span class="sr">: {e(contexto)}</span>' if contexto else ""
+    botones = "".join(f'<a class="boton" href="{e(l["url"])}">{e(l["texto"])}{extra}</a>' for l in links)
     return f'<p class="enlaces">{botones}</p>'
 
 
@@ -150,7 +153,7 @@ def proyecto(pr):
       </dl>
       {puntos}
       {lista(pr["stack"], "stack", "Tecnologías")}
-      {enlaces(pr.get("links"))}{nota}
+      {enlaces(pr.get("links"), pr["titulo"])}{nota}
     </div>
   </article>"""
 
@@ -163,6 +166,18 @@ def tarjeta_web(w):
         <p><b>El problema:</b> {e(w["problema"])}</p>
         <p><b>Cómo lo resolví:</b> {e(w["solucion"])}</p>
         {lista(w["stack"], "stack", "Tecnologías")}
+      </article>"""
+
+
+def tarjeta_practica(x, url_sitio):
+    demo = x["demo"] if x["demo"].startswith("http") else url_sitio + x["demo"]
+    links = [{"texto": "Probarlo", "url": demo}, {"texto": "Ver el código", "url": x["codigo"]}]
+    return f"""<article class="tarjeta practica">
+        {icono(x["icono"])}
+        <h4>{e(x["titulo"])}</h4>
+        <p>{e(x["descripcion"])}</p>
+        {lista(x["stack"], "stack", "Tecnologías")}
+        {enlaces(links, x["titulo"])}
       </article>"""
 
 
@@ -179,6 +194,17 @@ def proyectos(d):
       {tarjetas}
     </div>
   </div>"""
+    practicas = d.get("practicas")
+    bloque_practicas = ""
+    if practicas and practicas.get("items"):
+        tarjetas = "\n      ".join(tarjeta_practica(x, d["sitio"]["url"]) for x in practicas["items"])
+        bloque_practicas = f"""<div class="webs practicas">
+    <h3>{e(practicas["titulo"])}</h3>
+    <p>{e(practicas["intro"])}</p>
+    <div class="tarjetas">
+      {tarjetas}
+    </div>
+  </div>"""
     bloque_proximos = ""
     if d.get("proximos"):
         items = "".join(f'<li><b>{e(x["titulo"])}</b>{e(x["detalle"])}</li>' for x in d["proximos"])
@@ -191,6 +217,7 @@ def proyectos(d):
   <div class="cabecera"><h2 id="t-proyectos">Proyectos</h2><p>Cada uno resuelve un problema concreto.</p></div>
   {articulos}
   {bloque_webs}
+  {bloque_practicas}
   {bloque_proximos}
   </div>
 </section>"""
@@ -219,7 +246,7 @@ def colaboracion(c):
           <div><dt>Cómo trabajamos</dt><dd>{e(c["como"])}</dd></div>
         </dl>
         {lista(c["stack"], "stack", "Tecnologías")}
-        {enlaces(c.get("links"))}
+        {enlaces(c.get("links"), c["titulo"])}
       </div>
     </article>"""
 

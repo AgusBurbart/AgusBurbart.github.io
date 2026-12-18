@@ -29,6 +29,8 @@ Editá `contenido.json` y volvé a armar el sitio. Por ejemplo, un proyecto nuev
 - `capturas` (opcional): en lugar del ícono, una o dos imágenes. Mirá el proyecto `turnos-online` como ejemplo. Guardalas en `assets/img/` en formato WebP.
 - `privado: true` y `nota_privado`: para un repositorio que no es público.
 
+Las prácticas de frontend van en `"practicas"`: cada una tiene un link para probarla (`demo`) y otro al código. Se arman en cada deploy desde el repo [entregar-tarea-silicon-misiones](https://github.com/AgusBurbart/entregar-tarea-silicon-misiones) con `herramientas/armar-practicas.sh`, y quedan en `/practicas/` dentro del sitio. Para sumar una nueva, agregala al script y a `contenido.json`.
+
 Los cursos van en `"formacion"` (del más nuevo al más viejo), las colaboraciones en `"colaboraciones"` y los sitios para negocios en `"webs"`. Cuando actualices algo, cambiá también `"actualizado"` en `"sitio"`: es la fecha que muestra el pie y la que leen los buscadores.
 
 Para sumar un CV, subí el PDF a `assets/` y poné su ruta en `"cv"` (por ejemplo `"cv": "cv.pdf"`); aparece un botón en la portada.

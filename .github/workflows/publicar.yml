@@ -25,6 +25,16 @@ jobs:
           python-version: "3.12"
       - name: Armar el sitio
         run: python build.py
+      - name: Traer las prácticas de frontend
+        uses: actions/checkout@v7
+        with:
+          repository: AgusBurbart/entregar-tarea-silicon-misiones
+          path: practicas-origen
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Armar las prácticas
+        run: bash herramientas/armar-practicas.sh practicas-origen dist/practicas
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
