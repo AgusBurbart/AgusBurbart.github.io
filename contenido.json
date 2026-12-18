@@ -1,0 +1,355 @@
+{
+  "sitio": {
+    "url": "https://agusburbart.github.io/",
+    "idioma": "es-AR",
+    "titulo": "Portafolio de Agustín Burbart",
+    "descripcion": "Agustín Burbart, desarrollador full stack junior de Oberá, Misiones. Proyectos con Python, FastAPI y JavaScript que resuelven problemas de negocios reales.",
+    "actualizado": "2026-12-18",
+    "codigo_del_sitio": ""
+  },
+  "persona": {
+    "nombre": "Agustín Burbart",
+    "nombre_de_pila": "Agustín",
+    "apellido": "Burbart",
+    "rol": "Desarrollador full stack junior",
+    "ciudad": "Oberá",
+    "provincia": "Misiones",
+    "pais": "Argentina",
+    "codigo_pais": "AR",
+    "email": "agustinbubart@gmail.com",
+    "github": "https://github.com/AgusBurbart",
+    "linkedin": "https://www.linkedin.com/in/agustinburbart",
+    "cv": "",
+    "bajada": "Programo en Python y JavaScript para resolver problemas concretos de negocios reales: turnos que no se pisan, stock que cierra y consultas que llegan por WhatsApp.",
+    "disponible": true,
+    "disponibilidad": "Disponible para mi primer trabajo en IT.",
+    "sobre_mi": [
+      "Me gusta que el software resuelva algo concreto. Por eso mis proyectos salen de problemas que veo en Oberá: negocios que dan turnos por WhatsApp y se les superponen, o un lubricentro que necesita llevar clientes, stock, caja y facturación en un solo lugar.",
+      "Trabajo sobre todo con Python y FastAPI en el backend, y con HTML, CSS y JavaScript en el frontend. En mis proyectos de backend escribo tests y uso integración continua con GitHub Actions. Mi regla: no subo nada que no pueda explicar en una entrevista.",
+      "Uso la IA como herramienta de trabajo. En el sistema del lubricentro defino la arquitectura y las reglas del negocio, y reviso y apruebo cada cambio que proponen los agentes."
+    ],
+    "ficha": [
+      {
+        "dato": "Rol",
+        "valor": "Full stack junior"
+      },
+      {
+        "dato": "Base",
+        "valor": "Oberá, Misiones, Argentina"
+      },
+      {
+        "dato": "Modalidad",
+        "valor": "Remoto, híbrido o presencial"
+      },
+      {
+        "dato": "Busco",
+        "valor": "Puesto junior, trainee o pasantía"
+      },
+      {
+        "dato": "Título",
+        "valor": "Técnico Superior en Programación"
+      }
+    ]
+  },
+  "habilidades": [
+    {
+      "grupo": "Backend",
+      "items": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "Alembic",
+        "PostgreSQL",
+        "SQLite",
+        "APIs REST",
+        "JWT y bcrypt"
+      ]
+    },
+    {
+      "grupo": "Frontend",
+      "items": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Diseño responsive"
+      ]
+    },
+    {
+      "grupo": "Herramientas",
+      "items": [
+        "Git",
+        "GitHub",
+        "GitHub Actions",
+        "Docker",
+        "pytest",
+        "Ruff",
+        "Render"
+      ]
+    },
+    {
+      "grupo": "Forma de trabajo",
+      "items": [
+        "Pull requests con revisión",
+        "Commits convencionales",
+        "Tests e integración continua"
+      ]
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "turnos-online",
+      "titulo": "Turnos online",
+      "tipo": "Aplicación web",
+      "estado": "En desarrollo",
+      "icono": "calendario",
+      "capturas": [
+        {
+          "src": "img/turnos-panel.webp",
+          "ancho": 1100,
+          "alto": 1052,
+          "alt": "Panel del dueño en Turnos online: la agenda del viernes 11 de diciembre con un turno de coloración de 10:30 a 12:00, y la tabla de servicios con duración y precio."
+        },
+        {
+          "src": "img/turnos-reservar.webp",
+          "ancho": 390,
+          "alto": 690,
+          "alt": "Pantalla para reservar en el celular: el cliente elige el día y uno de los horarios libres."
+        }
+      ],
+      "problema": "Muchos negocios de Oberá, como peluquerías, lubricentros y consultorios, dan turnos por WhatsApp y se les superponen.",
+      "solucion": "El cliente ve los horarios libres y reserva solo, sin llamar. El dueño entra con usuario y contraseña y ve la agenda del día. Dos turnos nunca se pisan: cada servicio bloquea toda su duración.",
+      "puntos": [
+        "Las reglas de horarios son funciones puras, separadas de la base de datos: cada caso se prueba en milisegundos.",
+        "El cliente cancela con un código de 6 caracteres sin 0, O, 1 ni I, para dictarlo por teléfono sin confusiones.",
+        "Contraseñas guardadas con bcrypt y sesiones con tokens JWT que vencen.",
+        "34 tests con pytest y CI en GitHub Actions."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "JWT",
+        "pytest",
+        "JavaScript"
+      ],
+      "links": [
+        {
+          "texto": "Ver el código",
+          "url": "https://github.com/AgusBurbart/turnos-online"
+        }
+      ]
+    },
+    {
+      "id": "lubricentro",
+      "titulo": "Sistema de gestión para lubricentro",
+      "tipo": "Sistema web y de escritorio",
+      "estado": "En desarrollo",
+      "icono": "llave",
+      "privado": true,
+      "problema": "Un lubricentro necesita llevar en un solo lugar sus clientes y vehículos, el stock, las órdenes de trabajo, las ventas, la caja y la facturación electrónica.",
+      "solucion": "Un sistema web con app de escritorio para Windows que se actualiza sola. Tiene roles y permisos por acción, auditoría que no se puede alterar, stock con movimientos, órdenes de trabajo, ventas con todos los medios de pago, caja por usuario, cuenta corriente, facturación con ARCA (en homologación) y cobro con QR de Mercado Pago.",
+      "puntos": [
+        "Lo construyo por etapas documentadas: ya están hechas de la 1 a la 8, y faltan la puesta en producción y activar la facturación.",
+        "Trabajo con agentes de IA bajo un protocolo propio: cada cambio llega como pull request con pruebas y documentación, y yo lo reviso, lo apruebo y lo mergeo.",
+        "126 tests de backend con JUnit y Testcontainers, y 33 pruebas de punta a punta con Playwright."
+      ],
+      "stack": [
+        "Java 21",
+        "Spring Boot",
+        "PostgreSQL",
+        "React",
+        "TypeScript",
+        "Electron",
+        "Playwright",
+        "Docker"
+      ],
+      "links": [],
+      "nota_privado": "El repositorio es privado. Si querés ver una demo, escribime.",
+      "tono": "tierra"
+    },
+    {
+      "id": "api-biblioteca",
+      "titulo": "API de la Biblioteca",
+      "tipo": "API REST",
+      "estado": "Nota 10/10",
+      "icono": "libro",
+      "problema": "Una biblioteca necesita mantener su catálogo y encontrar rápido cada libro, por autor, por disponibilidad o por una palabra del título, sin cargar dos veces el mismo.",
+      "solucion": "Una API REST para dar de alta, editar, borrar y consultar libros, con filtros por autor y disponibilidad, búsqueda sin distinguir mayúsculas y paginación. Valida cada dato antes de guardarlo y rechaza los libros repetidos.",
+      "puntos": [
+        "Fue el TP Integrador 1 del Bootcamp Python Backend de Silicon Misiones y lo aprobé con 10/10.",
+        "La primera versión guardaba los datos en un JSON. La segunda, en el PR #1, pasa a SQLAlchemy, con SQLite en local y PostgreSQL al publicarla, y suma tests y CI."
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "pytest",
+        "Docker"
+      ],
+      "links": [
+        {
+          "texto": "Ver el código",
+          "url": "https://github.com/AgusBurbart/api-biblioteca"
+        }
+      ],
+      "tono": "rio"
+    }
+  ],
+  "webs": {
+    "titulo": "Sitios para negocios de Oberá",
+    "intro": "Los hago con IA como herramienta: yo defino qué tiene que lograr cada sitio, el contenido y la estructura.",
+    "items": [
+      {
+        "titulo": "Abogado penalista",
+        "tipo": "Landing page",
+        "icono": "balanza",
+        "problema": "Quien tiene un familiar detenido necesita un abogado ya, a cualquier hora, y no sabe qué decir ni qué hacer.",
+        "solucion": "La consulta se arma en tres toques y sale por WhatsApp. Mientras tanto, la página explica qué hacer y qué derechos tiene una persona detenida.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ]
+      },
+      {
+        "titulo": "Peluquería de barrio",
+        "tipo": "Sitio web",
+        "icono": "tijera",
+        "problema": "Que la encuentren, vean qué servicios tiene y pidan turno sin vueltas.",
+        "solucion": "Una web oscura con el logo en 3D que gira con el mouse, los servicios, la ubicación con link a Google Maps y botones para pedir turno por WhatsApp.",
+        "stack": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ]
+      },
+      {
+        "titulo": "Lubricentro con grúa",
+        "tipo": "Prototipo 3D",
+        "icono": "grua",
+        "problema": "Alguien con el auto parado tiene que poder pedir la grúa en segundos.",
+        "solucion": "El botón de auxilio carga primero y queda siempre a mano. Detrás, un recorrido 3D en primera persona por el local, el mostrador y el taller, o siguiendo a la grúa.",
+        "stack": [
+          "Three.js",
+          "JavaScript"
+        ]
+      }
+    ]
+  },
+  "proximos": [
+    {
+      "titulo": "Control de gastos en pesos y dólares",
+      "detalle": "Registra gastos por categoría y muestra cada mes en pesos y en dólares, con la cotización del día. Mi primer proyecto con React y TypeScript."
+    },
+    {
+      "titulo": "Asistente con IA para los turnos",
+      "detalle": "Contesta las preguntas de siempre del negocio, como precios, horarios y dirección, y consulta los turnos libres en la API."
+    }
+  ],
+  "colaboraciones": [
+    {
+      "id": "tonelclic",
+      "titulo": "Tonelclic",
+      "tipo": "API REST en equipo",
+      "fecha": "Diciembre de 2026",
+      "icono": "tonel",
+      "contexto": "Proyecto final del Bootcamp Python Backend de Silicon Misiones, con un equipo de 6 personas.",
+      "que_es": "Un sistema de gestión para un comercio de bebidas: catálogo, stock, compras a proveedores, ventas, clientes y envíos.",
+      "mi_parte": "Estuve a cargo de la autenticación y los usuarios: registro, login, el endpoint /me y las dependencias de roles que usan los demás módulos, con contraseñas en bcrypt, tokens JWT y límite de intentos con slowapi. También corregí validaciones del catálogo para que un dato inválido devuelva un error 4xx y no un 500.",
+      "como": "La rama main estaba protegida: todo entraba por pull request con al menos una aprobación, cada archivo y cada ruta tenía un dueño, y las migraciones las generaba una sola persona. Además de mandar mis PR, revisé los de mis compañeros, como el módulo de compras y stock.",
+      "equipo": [
+        {
+          "codigo": "P1",
+          "area": "Base, modelos y migraciones",
+          "color": "#5CC8C1"
+        },
+        {
+          "codigo": "P2",
+          "area": "Autenticación y usuarios",
+          "color": "#F6C453",
+          "yo": true
+        },
+        {
+          "codigo": "P3",
+          "area": "Catálogo y proveedores",
+          "color": "#E06A45"
+        },
+        {
+          "codigo": "P4",
+          "area": "Compras y stock",
+          "color": "#8DBF4A"
+        },
+        {
+          "codigo": "P5",
+          "area": "Ventas",
+          "color": "#9AA9A8"
+        },
+        {
+          "codigo": "P6",
+          "area": "Clientes y envíos",
+          "color": "#F4EADB"
+        }
+      ],
+      "stack": [
+        "FastAPI",
+        "SQLAlchemy 2.0",
+        "PostgreSQL 16",
+        "Alembic",
+        "PyJWT",
+        "bcrypt",
+        "slowapi",
+        "Docker Compose",
+        "Ruff"
+      ],
+      "links": [
+        {
+          "texto": "Ver el repositorio",
+          "url": "https://github.com/Hooliper/tp-final-tonel"
+        }
+      ]
+    }
+  ],
+  "formacion": [
+    {
+      "titulo": "Bootcamp Python Backend",
+      "lugar": "Silicon Misiones",
+      "fecha": "2026",
+      "estado": "En curso",
+      "detalle": "FastAPI, SQLAlchemy, PostgreSQL y trabajo en equipo con Git. TP integrador: 10/10. Proyecto final en equipo: Tonelclic."
+    },
+    {
+      "titulo": "Desarrollo Web Frontend",
+      "lugar": "Silicon Misiones",
+      "fecha": "2026",
+      "estado": "Certificado",
+      "detalle": "Curso virtual aprobado en diciembre."
+    },
+    {
+      "titulo": "Introducción a la Programación",
+      "lugar": "Silicon Misiones",
+      "fecha": "2026",
+      "estado": "Certificado",
+      "detalle": "Primer nivel del Trayecto del Programador Misionero, 32 horas. Examen del módulo 2: 100/100."
+    },
+    {
+      "titulo": "Técnico Superior en Programación",
+      "lugar": "Teclab",
+      "fecha": "2026",
+      "estado": "Título",
+      "detalle": "Carrera terciaria, con prácticas profesionalizantes certificadas en 2024."
+    },
+    {
+      "titulo": "Actualización Profesional en Inteligencia Artificial",
+      "lugar": "Teclab",
+      "fecha": "2025",
+      "estado": "Completado",
+      "detalle": "120 horas: la IA en el mundo laboral, bots y asistentes conversacionales, y un portfolio profesional como entrega final."
+    }
+  ],
+  "contacto": {
+    "texto": "Si tenés un puesto junior, trainee o una pasantía, o un proyecto para tu negocio, escribime.",
+    "zona_horaria": "Hora de Argentina (UTC−3)"
+  }
+}

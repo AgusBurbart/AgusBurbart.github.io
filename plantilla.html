@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="{{idioma}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{titulo}}</title>
+<meta name="claude:search" content="Portafolio personal de un desarrollador full stack junior, con estética arcade sutil: una pantalla retro muestra un paisaje en pixel art con un camino de tierra colorada entre la selva y las araucarias. Presenta proyectos con el problema que resuelve cada uno, un trabajo en equipo, cursos y datos de contacto. Colores verde monte, tierra colorada y dorado, con títulos en tipografía pixelada.">
+<meta name="description" content="{{descripcion}}">
+<meta name="author" content="{{nombre}}">
+<link rel="canonical" href="{{url}}">
+<meta name="theme-color" content="#0F241D">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="{{titulo}}">
+<meta property="og:title" content="{{nombre}}, {{rol_minuscula}}">
+<meta property="og:description" content="{{descripcion}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{url}}img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{nombre}}, {{rol_minuscula}}. Ilustración en pixel art de un camino de tierra colorada entre la selva misionera.">
+<meta property="profile:first_name" content="{{nombre_de_pila}}">
+<meta property="profile:last_name" content="{{apellido}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="fonts/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+{{css}}
+</style>
+<script type="application/ld+json">
+{{jsonld}}
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+{{simbolos}}
+</svg>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="logo" href="#titulo"><svg aria-hidden="true" focusable="false"><use href="#s-mate"/></svg>{{nombre}}</a>
+    <nav class="menu" aria-label="Secciones">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#colaboraciones">Colaboraciones</a></li>
+        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+{{portada}}
+{{sobre}}
+{{proyectos}}
+{{colaboraciones}}
+{{cursos}}
+{{contacto}}
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <p>© {{anio}} {{nombre}}</p>
+    <p>Actualizado el <time datetime="{{actualizado}}">{{actualizado_texto}}</time>.</p>
+    {{codigo_del_sitio}}
+    <p><a href="#titulo">Volver arriba</a></p>
+  </div>
+</footer>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+<script>
+{{js}}
+</script>
+</body>
+</html>
