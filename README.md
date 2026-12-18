@@ -48,7 +48,7 @@ Y entrás a http://localhost:8000.
 
 1. Creá un repositorio público llamado `AgusBurbart.github.io` y subí esta carpeta a la rama `main`.
 2. En el repositorio, entrá a **Settings > Pages** y en **Source** elegí **GitHub Actions**.
-3. Cada push a `main` corre `.github/workflows/publicar.yml`: arma el sitio y lo publica en https://agusburbart.github.io/.
+3. Cada push a `main` corre `.github/workflows/publicar.yml`: arma el sitio y lo publica en https://agustinburbart.dev.ar/ (también responde en https://agusburbart.github.io/).
 
 Si el repositorio tiene otro nombre, el sitio queda en `https://agusburbart.github.io/<nombre>/`: cambiá `"url"` en `contenido.json` para que coincida.
 
