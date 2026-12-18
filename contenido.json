@@ -245,7 +245,7 @@
       {
         "titulo": "Generador de contraseñas",
         "icono": "candado",
-        "descripcion": "Elegís el largo y qué caracteres usar, y muestra qué tan fuerte es la contraseña. Guarda las últimas cinco y se copia con un toque. La lógica está separada de los componentes.",
+        "descripcion": "Elegís el largo y qué caracteres usar, y muestra qué tan fuerte es la contraseña. Guarda las últimas cinco y se copia con un toque. Usa números al azar criptográficamente seguros, y la lógica está separada de los componentes.",
         "stack": [
           "React",
           "Vite"
