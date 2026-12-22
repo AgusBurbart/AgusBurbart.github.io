@@ -38,6 +38,10 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<section id="aviso-privacidad" class="consentimiento" aria-label="Aviso de privacidad" data-version="{{legales_version}}" hidden>
+  <p>Este sitio no usa cookies ni analíticas. <a href="legales.html">Ver privacidad y términos</a></p>
+  <button type="button" class="boton" id="aceptar-aviso">Entendido</button>
+</section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 {{simbolos}}
 </svg>
@@ -70,6 +74,7 @@
     <p>© {{anio}} {{nombre}}</p>
     <p>Actualizado el <time datetime="{{actualizado}}">{{actualizado_texto}}</time>.</p>
     {{codigo_del_sitio}}
+    <p><a href="legales.html">Privacidad, cookies y términos</a></p>
     <p><a href="#titulo">Volver arriba</a></p>
   </div>
 </footer>

@@ -400,6 +400,49 @@ def pagina_404(d, css):
 """
 
 
+def pagina_legales(d, css):
+    """Privacidad, cookies y términos, a partir de legales.html."""
+    s, p = d["sitio"], d["persona"]
+    cuerpo = (RAIZ / "legales.html").read_text(encoding="utf-8")
+    for clave, valor in {
+        "version": s["legales_version"], "version_texto": fecha_larga(s["legales_version"]),
+        "nombre": p["nombre"], "ciudad": p["ciudad"], "provincia": p["provincia"], "email": p["email"],
+    }.items():
+        cuerpo = cuerpo.replace("{{" + clave + "}}", e(valor))
+    if "{{" in cuerpo:
+        raise ValueError("Quedó un marcador sin reemplazar en legales.html")
+    return f"""<!DOCTYPE html>
+<html lang="{e(s["idioma"])}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidad, cookies y términos | {e(p["nombre"])}</title>
+<meta name="description" content="Política de privacidad, política de cookies y términos de uso del portafolio de {e(p["nombre"])}.">
+<link rel="canonical" href="{e(s["url"])}legales.html">
+<meta name="theme-color" content="#0F241D">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<style>
+{css}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">{simbolos()}</svg>
+<header class="barra"><div class="envoltura">
+  <a class="logo" href="index.html">{icono("mate")}{e(p["nombre"])}</a>
+  <nav class="menu" aria-label="Principal"><ul><li><a href="index.html">Volver al portafolio</a></li></ul></nav>
+</div></header>
+<main id="contenido">
+{cuerpo}</main>
+<footer class="pie"><div class="envoltura">
+  <p>© {e(s["actualizado"][:4])} {e(p["nombre"])}</p>
+  <p><a href="index.html">Volver al portafolio</a></p>
+</div></footer>
+</body>
+</html>
+"""
+
+
 def armar():
     validar()
     d = json.loads((RAIZ / "contenido.json").read_text(encoding="utf-8"))
@@ -421,6 +464,7 @@ def armar():
         "actualizado": e(s["actualizado"]),
         "actualizado_texto": e(fecha_larga(s["actualizado"])),
         "codigo_del_sitio": f'<p><a href="{e(codigo)}">Código del sitio</a></p>' if codigo else "",
+        "legales_version": e(s["legales_version"]),
         "css": css,
         "js": js,
         "jsonld": jsonld(d),
@@ -447,6 +491,7 @@ def armar():
         if archivo.is_file() and not archivo.name.startswith("."):
             shutil.copy(archivo, DIST / archivo.name)
     (DIST / "index.html").write_text(html, encoding="utf-8")
+    (DIST / "legales.html").write_text(pagina_legales(d, css), encoding="utf-8")
     (DIST / "404.html").write_text(pagina_404(d, css), encoding="utf-8")
     (DIST / "manifest.json").write_text(manifest(d), encoding="utf-8")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {s['url']}sitemap.xml\n", encoding="utf-8")
@@ -454,6 +499,7 @@ def armar():
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f'  <url><loc>{e(s["url"])}</loc><lastmod>{e(s["actualizado"])}</lastmod></url>\n'
+        f'  <url><loc>{e(s["url"])}legales.html</loc><lastmod>{e(s["legales_version"])}</lastmod></url>\n'
         '</urlset>\n', encoding="utf-8")
     if (RAIZ / "CNAME").exists():  # dominio propio, si lo hay
         shutil.copy(RAIZ / "CNAME", DIST / "CNAME")

@@ -35,6 +35,10 @@ Los cursos van en `"formacion"` (del más nuevo al más viejo), las colaboracion
 
 Para sumar un CV, subí el PDF a `assets/` y poné su ruta en `"cv"` (por ejemplo `"cv": "cv.pdf"`); aparece un botón en la portada.
 
+## Textos legales
+
+La política de privacidad, la de cookies y los términos están en `legales.html`. Si los cambiás, actualizá `"legales_version"` en `contenido.json`: es la fecha de vigencia, y hace que el aviso vuelva a aparecer. Si sumás analíticas, un formulario o cualquier servicio externo, hay que contarlo ahí y pedir permiso antes de activar cookies.
+
 ## Verlo en tu compu
 
 Necesitás Python 3.10 o más nuevo.
@@ -63,7 +67,8 @@ contenido.json      todo el texto del sitio
 build.py            arma dist/ a partir del contenido
 plantilla.html      el HTML base, con marcadores {{así}}
 estilos.css         estilos (se insertan en el HTML al armar)
-app.js              copiar el mail y el código secreto
+legales.html        privacidad, cookies y términos
+app.js              aviso de privacidad, copiar el mail y el código secreto
 assets/fonts/       Pixelify Sans y Atkinson Hyperlegible Next, con sus licencias (OFL)
 assets/img/         escena en pixel art, capturas e imagen para compartir
 assets/icons/       favicon e íconos

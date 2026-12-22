@@ -4,8 +4,9 @@
     "idioma": "es-AR",
     "titulo": "Portafolio de Agustín Burbart",
     "descripcion": "Agustín Burbart, desarrollador full stack junior de Oberá, Misiones. Proyectos con Python, FastAPI y JavaScript que resuelven problemas de negocios reales.",
-    "actualizado": "2026-12-18",
-    "codigo_del_sitio": ""
+    "actualizado": "2026-12-22",
+    "codigo_del_sitio": "https://github.com/AgusBurbart/AgusBurbart.github.io",
+    "legales_version": "2026-12-22"
   },
   "persona": {
     "nombre": "Agustín Burbart",
@@ -69,6 +70,8 @@
       "grupo": "Frontend",
       "items": [
         "JavaScript",
+        "React",
+        "Next.js",
         "HTML",
         "CSS",
         "Diseño responsive"
@@ -281,7 +284,7 @@
   "proximos": [
     {
       "titulo": "Control de gastos en pesos y dólares",
-      "detalle": "Registra gastos por categoría y muestra cada mes en pesos y en dólares, con la cotización del día. Mi primer proyecto con React y TypeScript."
+      "detalle": "Registra gastos por categoría y muestra cada mes en pesos y en dólares, con la cotización del día. Va a estar hecho con React y TypeScript."
     },
     {
       "titulo": "Asistente con IA para los turnos",

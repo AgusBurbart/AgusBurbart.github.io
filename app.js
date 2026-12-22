@@ -8,6 +8,25 @@
     relojAviso = setTimeout(() => { aviso.textContent = ''; }, 3500);
   };
 
+  // Aviso de privacidad: se muestra hasta que la persona toca "Entendido", y
+  // otra vez si cambia la versión de los textos legales.
+  const privacidad = document.getElementById('aviso-privacidad');
+  if (privacidad) {
+    const clave = 'aviso-privacidad';
+    let visto = null;
+    try { visto = localStorage.getItem(clave); } catch (error) { /* sin almacenamiento */ }
+    if (visto !== privacidad.dataset.version) {
+      privacidad.hidden = false;
+      // Deja lugar abajo para que el aviso no tape lo que recibe el foco.
+      document.documentElement.style.scrollPaddingBottom = privacidad.offsetHeight + 32 + 'px';
+    }
+    document.getElementById('aceptar-aviso').addEventListener('click', () => {
+      try { localStorage.setItem(clave, privacidad.dataset.version); } catch (error) { /* sin almacenamiento */ }
+      privacidad.hidden = true;
+      document.documentElement.style.scrollPaddingBottom = '';
+    });
+  }
+
   // Copiar el mail al portapapeles (si el navegador no deja, lo selecciona).
   const copiar = document.getElementById('copiar');
   if (copiar) {
